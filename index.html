@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HAPPY BIRTHDAY DEDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-ocean">
+      <div class="loading-wave wave1"></div>
+      <div class="loading-wave wave2"></div>
+      <div class="loading-wave wave3"></div>
+    </div>
+    <div class="loading-content">
+      <div class="loading-shell">🐚</div>
+      <p class="loading-text">TUNGGU SEBENTAR YA DEDE...</p>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC BUTTON -->
+  <div id="music-btn" class="music-btn" title="Play/Pause Music">
+    <span id="music-icon">♪</span>
+  </div>
+
+  <!-- PARTICLES CANVAS (global) -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===================== SECTION 1: BUBBLE INTRO ===================== -->
+  <section id="section-bubble" class="section active-section">
+    <div class="ocean-bg">
+      <div class="ocean-layer layer1"></div>
+      <div class="ocean-layer layer2"></div>
+      <div class="ocean-layer layer3"></div>
+      <!-- Sky -->
+      <div class="sky-layer"></div>
+      <!-- Sun glow -->
+      <div class="sun-glow"></div>
+    </div>
+
+    <!-- Floating small bubbles -->
+    <div class="small-bubbles-container" id="small-bubbles"></div>
+
+    <!-- Floating sparkles -->
+    <div class="sparkles-container" id="sparkles-bg"></div>
+
+    <!-- Main bubble -->
+    <div class="bubble-wrapper" id="main-bubble">
+      <div class="bubble-outer">
+        <div class="bubble-glass">
+          <div class="bubble-shine shine1"></div>
+          <div class="bubble-shine shine2"></div>
+          <div class="bubble-shine shine3"></div>
+          <div class="bubble-content">
+            <p class="bubble-greeting"> SELAMAT </p>
+            <h1 class="bubble-name">ULANG TAHUN</h1>
+            <h2 class="bubble-name2">DEDE!</h2>
+            <p class="bubble-hint"> KLIK DISINI YA DEDE </p>
+          </div>
+        </div>
+      </div>
+      <!-- Burst particles container -->
+      <div class="burst-container" id="burst-container"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2: CLOUD ===================== -->
+  <section id="section-cloud" class="section hidden-section">
+    <div class="cloud-bg">
+      <div class="cloud-sky"></div>
+      <!-- Background clouds -->
+      <div class="bg-cloud bc1"></div>
+      <div class="bg-cloud bc2"></div>
+      <div class="bg-cloud bc3"></div>
+      <div class="bg-cloud bc4"></div>
+      <!-- Stars in cloud sky -->
+      <div class="cloud-stars" id="cloud-stars"></div>
+    </div>
+
+    <!-- Main cloud -->
+    <div class="cloud-wrapper" id="main-cloud">
+      <div class="cloud-main">
+        <div class="cloud-body">
+          <div class="cloud-bump bump1"></div>
+          <div class="cloud-bump bump2"></div>
+          <div class="cloud-bump bump3"></div>
+          <div class="cloud-base"></div>
+        </div>
+        <div class="cloud-text-wrap">
+          <p class="cloud-label">YANG KE</p>
+          <h2 class="cloud-number">17!</h2>
+          <p class="cloud-sublabel">SEMOGA DEDE BAHAGIA</p>
+        </div>
+        <!-- Sparkles around cloud -->
+        <div class="cloud-sparkles" id="cloud-sparkles-el"></div>
+      </div>
+      <!-- Dissolve particles -->
+      <div class="dissolve-container" id="dissolve-container"></div>
+    </div>
+    <p class="cloud-hint"> KLIK LAGI YA DEDE </p>
+  </section>
+
+  <!-- ===================== SECTION 3: BALLOON WISHES ===================== -->
+  <section id="section-balloon" class="section hidden-section">
+    <div class="balloon-bg">
+      <div class="balloon-sky"></div>
+      <!-- Background small balloons -->
+      <div id="bg-balloons"></div>
+    </div>
+
+    <div class="balloon-wrapper" id="main-balloon">
+      <div class="balloon-main" id="balloon-main-el">
+        <!-- Balloon shine -->
+        <div class="balloon-shine bs1"></div>
+        <div class="balloon-shine bs2"></div>
+        <!-- Balloon text -->
+        <div class="balloon-text-content">
+          <p class="balloon-greeting"> UNTUK MY DEDE SAYANG</p>
+          <p class="balloon-message">
+            Selamat ulang tahun sayangku.<br><br>
+            Semoga panjang umur, sehat selalu,<br>
+            dimudahkan segala urusan,<br>
+            dilancarkan rezekinya,<br>
+            tercapai semua impiannya,<br>
+            semakin cantik, semakin bahagia,<br>
+            dan selalu dikelilingi hal-hal baik.<br><br>
+          </p>
+          <p class="balloon-sign"> DARI PACAR DEDE</p>
+        </div>
+        <!-- Balloon string -->
+        <div class="balloon-string-wrap">
+          <svg class="balloon-string-svg" viewBox="0 0 20 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 0 Q 15 20 10 40 Q 5 60 10 80" stroke="#ffb3c6" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Confetti container -->
+      <div class="confetti-container" id="confetti-container"></div>
+    </div>
+
+    <p class="balloon-hint"> KLIK BALON NYA YA DEDE</p>
+  </section>
+
+  <!-- ===================== SECTION 4: MEMORY GALLERY ===================== -->
+  <section id="section-gallery" class="section hidden-section">
+    <div class="gallery-bg">
+      <div class="gallery-sky"></div>
+      <div class="gallery-ocean-glow"></div>
+    </div>
+    <div class="gallery-sparkles" id="gallery-sparkles"></div>
+
+    <div class="gallery-container">
+      <div class="gallery-header">
+        <h2 class="gallery-title">GALERI DEDE</h2>
+        <p class="gallery-subtitle">PASTI DEDE SUKA</p>
+      </div>
+
+      <!-- Photos grid — ganti src di sini -->
+      <div class="photos-grid" id="photos-grid">
+        <!-- Diisi oleh JS dari array photos -->
+      </div>
+
+      <div class="gallery-footer">
+        <p class="gallery-footer-text">
+          "Semoga tahun ini selalu mendapatkan hal-hal yang baik"
+        </p>
+        <button class="continue-btn" id="gallery-continue-btn">
+          Lanjutkan ↓
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 5: ENDING ===================== -->
+  <section id="section-ending" class="section hidden-section">
+    <div class="ending-bg">
+      <div class="ending-sky"></div>
+      <div class="ending-ocean">
+        <div class="ending-wave ew1"></div>
+        <div class="ending-wave ew2"></div>
+        <div class="ending-wave ew3"></div>
+      </div>
+      <div class="ending-glow"></div>
+    </div>
+
+    <!-- Floating hearts rain -->
+    <div class="hearts-rain" id="hearts-rain"></div>
+
+    <!-- Stars -->
+    <div class="ending-stars" id="ending-stars"></div>
+
+    <div class="ending-content">
+      <div class="ending-text-wrap">
+        <p class="ending-small">DARI HATI AKU YANG PALING DALEM</p>
+        <h1 class="ending-main">I LOVE YOU</h1>
+        <h2 class="ending-name">DEDE SAYANG</h2>
+        <div class="ending-divider">
+          <span>💖</span>
+        </div>
+        <p class="ending-sub">Happy Sweet 17th Birthday</p>
+        <p class="ending-dede">SALWA SA;SABILA.</p>
+        <div class="ending-hearts-deco">
+          <span>💕</span><span>💗</span><span>💓</span><span>💗</span><span>💕</span>
+        </div>
+      </div>
+
+      <button class="replay-btn" id="replay-btn">
+        <span class="replay-icon">↺</span>
+        Ulangi Perjalanan
+      </button>
+    </div>
+  </section>
+
+  <!-- Audio -->
+ <audio id="bg-music" src="music/FavoriteGirl.mp3" loop preload="auto"></audio>
+  <script src="js/main.js"></script>
+</body>
+</html>
